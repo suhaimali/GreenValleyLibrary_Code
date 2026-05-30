@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Valley Library Database</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="pwa/manifest.json">
+    <meta name="theme-color" content="#27ae60">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <svg style="display:none;">
+        <symbol id="icon-heart" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </symbol>
+        <symbol id="icon-shelf" viewBox="0 0 24 24">
+            <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
+        </symbol>
+    </svg>
+
+    <header>
+        <h1>Green Valley Library Database</h1>
+    </header>
+
+    <div class="container">
+        
+        <div class="intro-text">
+            ഗ്രീൻ വാലി ഹൗസിലെ ഹോം ലൈബ്രറിയിൽ ലഭ്യമായ എല്ലാ പുസ്തകങ്ങളുടെയും വിവരങ്ങൾ ഈ വെബ്‌സൈറ്റിൽ ഉൾപ്പെടുത്തിയിട്ടുണ്ട്. ഇത് പരമാവധി പ്രയോജനപ്പെടുത്തി നിങ്ങൾക്ക് ആവശ്യമുള്ള പുസ്തകങ്ങൾ തിരയാവുന്നതാണ്.
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3>339</h3>
+                <p>Total Books Collection</p>
+            </div>
+        </div>
+
+        <div class="section-title">Book of the Day</div>
+        <div class="card" onclick="openBookDetails(1)">
+            <div class="botd-content">
+                <div class="botd-info">
+                    <h4>ദൈവത്തിൻറെ പുസ്‌തകം</h4>
+                    <p class="author">കെ പി രാമനുണ്ണി</p>
+                    <p class="review">"A masterpiece combining science and religion across light years."</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Top Rated Books</div>
+        <div class="top-rated-grid">
+            <div class="top-book-card" onclick="openBookDetails(2)">
+                <div class="badge-num">1</div>
+                <div class="top-book-title">ആരാച്ചാർ</div>
+                <div class="top-book-author">കെ ആർ മീര</div>
+            </div>
+            <div class="top-book-card" onclick="openBookDetails(13)">
+                <div class="badge-num">2</div>
+                <div class="top-book-title">ആടുജീവിതം</div>
+                <div class="top-book-author">ബെന്യാമിൻ</div>
+            </div>
+            <div class="top-book-card" onclick="openBookDetails(25)">
+                <div class="badge-num">3</div>
+                <div class="top-book-title">ബാല്യകാലസഖി</div>
+                <div class="top-book-author">ബഷീർ</div>
+            </div>
+            <div class="top-book-card" onclick="openBookDetails(115)">
+                <div class="badge-num">4</div>
+                <div class="top-book-title">Murder of Roger Ackroyd</div>
+                <div class="top-book-author">Agatha Christie</div>
+            </div>
+        </div>
+
+        <div class="section-title">Search Directory</div>
+        <input type="text" id="searchInput" class="search-bar" placeholder="Type in English/Manglish or Malayalam...">
+
+        <div class="card">
+            <div class="book-list-container" id="bookListContainer">
+                <div id="book-list"></div>
+                <div id="no-results">Type above to search or look up database recommendations.</div>
+            </div>
+        </div>
+        
+        <button id="seeAllBtn" class="btn">Load All 339 Books</button>
+
+    </div>
+
+    <div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-drag-bar"></div>
+            
+            <div class="modal-header">
+                <div class="modal-title" id="m-title">Book Title</div>
+                <div class="modal-author" id="m-author">Author Name</div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="modal-action-btn heart" id="modal-heart" onclick="toggleModalIcon('heart')">
+                    <svg><use href="#icon-heart"></use></svg> Favorite
+                </button>
+                <button class="modal-action-btn shelf" id="modal-shelf" onclick="toggleModalIcon('shelf')">
+                    <svg><use href="#icon-shelf"></use></svg> Shelve
+                </button>
+            </div>
+            
+            <div class="modal-meta-grid">
+                <div class="modal-meta-item"><strong>Genre</strong><span id="m-genre">Novel</span></div>
+                <div class="modal-meta-item"><strong>Price</strong><span id="m-price">₹0</span></div>
+            </div>
+
+            <div class="modal-blurb-title">Book Summary & Insights</div>
+            <div class="modal-blurb" id="m-blurb">
+                Fetching summary...
+            </div>
+
+            <div class="related-books-container" id="related-container">
+                <div class="related-title">Related Books in <span id="m-related-genre"></span></div>
+                <div class="related-scroll" id="related-list">
+                    </div>
+            </div>
+
+            <button class="btn" onclick="toggleModalDisplay(false)" style="background:#f1f5f9; color:#334155; margin-top: 10px;">Close Sheet</button>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('pwa/sw.js');
+            });
+        }
+    </script>
+</body>
+</html>
