@@ -187,3 +187,178 @@ const libraryDatabase = rawLibrary.map(b => ({
             shouldShow ? overlay.classList.add('active') : overlay.classList.remove('active');
         }
         function closeModal(event) { toggleModalDisplay(false); }
+
+        // --- NEW READER HUB LOGIC ---
+
+        // Bottom Navigation Logic
+        const navLibrary = document.getElementById('nav-library');
+        const navReader = document.getElementById('nav-reader');
+        const viewLibrary = document.getElementById('view-library');
+        const viewReaderHub = document.getElementById('view-reader-hub');
+        const headerTitle = document.getElementById('header-title');
+
+        navLibrary.addEventListener('click', () => {
+            navLibrary.classList.add('active');
+            navReader.classList.remove('active');
+            viewLibrary.classList.remove('hidden');
+            viewReaderHub.classList.add('hidden');
+            headerTitle.innerText = "Green Valley Library";
+        });
+
+        navReader.addEventListener('click', () => {
+            navReader.classList.add('active');
+            navLibrary.classList.remove('active');
+            viewReaderHub.classList.remove('hidden');
+            viewLibrary.classList.add('hidden');
+            headerTitle.innerText = "Reader Hub";
+        });
+
+        // Reader Hub Data and Logic
+        let currentUser = null;
+        let myReads = []; // array of book IDs
+
+        // Populate Dropdown
+        const bookDropdown = document.getElementById('book-dropdown');
+        libraryDatabase.forEach(book => {
+            const option = document.createElement('option');
+            option.value = book.id;
+            option.textContent = `${book.id}. ${book.title}`;
+            bookDropdown.appendChild(option);
+        });
+
+        // Mock Leaderboard Data
+        const leaderboardData = [
+            { name: "Suhail", readCount: 142, books: [2, 13, 25, 4] },
+            { name: "Ali", readCount: 89, books: [1, 2, 3] },
+            { name: "Admin", readCount: 54, books: [10, 11, 12, 13] },
+            { name: "Guest User", readCount: 12, books: [50, 51] }
+        ];
+
+        function renderLeaderboard() {
+            const container = document.getElementById('leaderboard-container');
+            container.innerHTML = '';
+            
+            // Sort leaderboard including current user if logged in
+            let allReaders = [...leaderboardData];
+            if (currentUser) {
+                allReaders.push({ name: currentUser, readCount: myReads.length, books: [...myReads], isMe: true });
+            }
+            allReaders.sort((a, b) => b.readCount - a.readCount);
+
+            allReaders.forEach((reader, index) => {
+                const rankClass = index < 3 ? `rank-${index + 1}` : '';
+                const item = document.createElement('div');
+                item.className = 'leaderboard-item';
+                if(reader.isMe) item.style.backgroundColor = "#f0fdf4";
+                
+                const rankDiv = document.createElement('div');
+                rankDiv.className = rankClass ? `rank ${rankClass}` : 'rank';
+                rankDiv.textContent = index + 1;
+                
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'reader-info';
+                
+                const nameDiv = document.createElement('div');
+                nameDiv.className = 'reader-name';
+                nameDiv.textContent = reader.name + (reader.isMe ? ' (You)' : '');
+                
+                const labelDiv = document.createElement('div');
+                labelDiv.className = 'read-count-label';
+                labelDiv.textContent = 'Books Read';
+                
+                infoDiv.appendChild(nameDiv);
+                infoDiv.appendChild(labelDiv);
+                
+                const countDiv = document.createElement('div');
+                countDiv.className = 'read-count';
+                countDiv.textContent = reader.readCount;
+                
+                item.appendChild(rankDiv);
+                item.appendChild(infoDiv);
+                item.appendChild(countDiv);
+                
+                item.onclick = () => openUserProfile(reader);
+                container.appendChild(item);
+            });
+        }
+
+        // Initial render
+        renderLeaderboard();
+
+        // Login Logic
+        const loginBtn = document.getElementById('loginBtn');
+        const loginSection = document.getElementById('login-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+        const displayUser = document.getElementById('display-user');
+        const usernameInput = document.getElementById('username');
+
+        loginBtn.addEventListener('click', () => {
+            const username = usernameInput.value.trim();
+            if(username) {
+                currentUser = username;
+                displayUser.innerText = currentUser;
+                loginSection.classList.add('hidden');
+                dashboardSection.classList.remove('hidden');
+                renderLeaderboard();
+            }
+        });
+
+        // Add Read Book Logic
+        const addReadBtn = document.getElementById('addReadBtn');
+        const myReadsUl = document.getElementById('my-reads-ul');
+        const myReadCount = document.getElementById('my-read-count');
+
+        addReadBtn.addEventListener('click', () => {
+            const selectedId = parseInt(bookDropdown.value);
+            if(!selectedId) return;
+            
+            if(myReads.includes(selectedId)) {
+                alert("Book already in your list!");
+                return;
+            }
+
+            myReads.push(selectedId);
+            myReadCount.innerText = myReads.length;
+            
+            const book = libraryDatabase.find(b => b.id === selectedId);
+            const li = document.createElement('li');
+            li.textContent = `${book.title} - ${book.author}`;
+            myReadsUl.appendChild(li);
+            
+            renderLeaderboard();
+        });
+
+        // User Profile Modal
+        function openUserProfile(reader) {
+            document.getElementById('u-name').innerText = reader.name;
+            document.getElementById('u-count').innerText = reader.readCount;
+            
+            const uBooksList = document.getElementById('u-books-list');
+            uBooksList.innerHTML = '';
+            
+            if(reader.books.length === 0) {
+                uBooksList.innerHTML = '<li style="color:#94a3b8; font-style:italic;">No books read yet.</li>';
+            } else {
+                reader.books.slice(0, 10).forEach(bookId => {
+                    const book = libraryDatabase.find(b => b.id === bookId);
+                    if(book) {
+                        const li = document.createElement('li');
+                        li.textContent = book.title;
+                        uBooksList.appendChild(li);
+                    }
+                });
+                if(reader.books.length > 10) {
+                    const li = document.createElement('li');
+                    li.textContent = `...and ${reader.books.length - 10} more.`;
+                    uBooksList.appendChild(li);
+                }
+            }
+            
+            toggleUserModalDisplay(true);
+        }
+
+        function toggleUserModalDisplay(shouldShow) {
+            const overlay = document.getElementById('userModal');
+            shouldShow ? overlay.classList.add('active') : overlay.classList.remove('active');
+        }
+        function closeUserModal(event) { toggleUserModalDisplay(false); }

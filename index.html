@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Green Valley Library Database</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Green Valley Library App</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="manifest" href="pwa/manifest.json">
     <meta name="theme-color" content="#27ae60">
@@ -12,23 +12,20 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
+
     <svg style="display:none;">
-        <symbol id="icon-heart" viewBox="0 0 24 24">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </symbol>
-        <symbol id="icon-shelf" viewBox="0 0 24 24">
-            <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
-        </symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+        <symbol id="icon-shelf" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></symbol>
     </svg>
 
     <header>
-        <h1>Green Valley Library Database</h1>
+        <h1 id="header-title">Green Valley Library</h1>
     </header>
 
-    <div class="container">
+    <div id="view-library" class="container">
         
         <div class="intro-text">
-            ഗ്രീൻ വാലി ഹൗസിലെ ഹോം ലൈബ്രറിയിൽ ലഭ്യമായ എല്ലാ പുസ്തകങ്ങളുടെയും വിവരങ്ങൾ ഈ വെബ്‌സൈറ്റിൽ ഉൾപ്പെടുത്തിയിട്ടുണ്ട്. ഇത് പരമാവധി പ്രയോജനപ്പെടുത്തി നിങ്ങൾക്ക് ആവശ്യമുള്ള പുസ്തകങ്ങൾ തിരയാവുന്നതാണ്.
+            ഗ്രീൻ വാലി ഹൗസിലെ ഹോം ലൈബ്രറിയിൽ ലഭ്യമായ എല്ലാ പുസ്തകങ്ങളുടെയും വിവരങ്ങൾ ഈ വെബ്സൈറ്റിൽ ഉൾപ്പെടുത്തിയിട്ടുണ്ട്. ഇത് പരമാവധി പ്രയോജനപ്പെടുത്തി നിങ്ങൾക്ക് ആവശ്യമുള്ള പുസ്തകങ്ങൾ തിരയാവുന്നതാണ്.
         </div>
 
         <div class="stats">
@@ -42,7 +39,7 @@
         <div class="card" onclick="openBookDetails(1)">
             <div class="botd-content">
                 <div class="botd-info">
-                    <h4>ദൈവത്തിൻറെ പുസ്‌തകം</h4>
+                    <h4>ദൈവത്തിൻറെ പുസ്തകം</h4>
                     <p class="author">കെ പി രാമനുണ്ണി</p>
                     <p class="review">"A masterpiece combining science and religion across light years."</p>
                 </div>
@@ -51,26 +48,10 @@
 
         <div class="section-title">Top Rated Books</div>
         <div class="top-rated-grid">
-            <div class="top-book-card" onclick="openBookDetails(2)">
-                <div class="badge-num">1</div>
-                <div class="top-book-title">ആരാച്ചാർ</div>
-                <div class="top-book-author">കെ ആർ മീര</div>
-            </div>
-            <div class="top-book-card" onclick="openBookDetails(13)">
-                <div class="badge-num">2</div>
-                <div class="top-book-title">ആടുജീവിതം</div>
-                <div class="top-book-author">ബെന്യാമിൻ</div>
-            </div>
-            <div class="top-book-card" onclick="openBookDetails(25)">
-                <div class="badge-num">3</div>
-                <div class="top-book-title">ബാല്യകാലസഖി</div>
-                <div class="top-book-author">ബഷീർ</div>
-            </div>
-            <div class="top-book-card" onclick="openBookDetails(115)">
-                <div class="badge-num">4</div>
-                <div class="top-book-title">Murder of Roger Ackroyd</div>
-                <div class="top-book-author">Agatha Christie</div>
-            </div>
+            <div class="top-book-card" onclick="openBookDetails(2)"><div class="badge-num">1</div><div class="top-book-title">ആരാച്ചാർ</div><div class="top-book-author">കെ ആർ മീര</div></div>
+            <div class="top-book-card" onclick="openBookDetails(13)"><div class="badge-num">2</div><div class="top-book-title">ആടുജീവിതം</div><div class="top-book-author">ബെന്യാമിൻ</div></div>
+            <div class="top-book-card" onclick="openBookDetails(25)"><div class="badge-num">3</div><div class="top-book-title">ബാല്യകാലസഖി</div><div class="top-book-author">ബഷീർ</div></div>
+            <div class="top-book-card" onclick="openBookDetails(115)"><div class="badge-num">4</div><div class="top-book-title">Murder of Roger Ackroyd</div><div class="top-book-author">Agatha Christie</div></div>
         </div>
 
         <div class="section-title">Search Directory</div>
@@ -87,42 +68,79 @@
 
     </div>
 
+    <div id="view-reader-hub" class="container hidden">
+        
+        <div id="login-section" class="card">
+            <div class="section-title" style="text-align: center; margin-top:0;">Join the Reading Club</div>
+            <p style="text-align: center; color: #7f8c8d; font-size: 0.9rem; margin-bottom: 20px;">Create an account to track your books and climb the leaderboard.</p>
+            <input type="text" id="username" class="input-field" placeholder="Enter User ID / Name">
+            <input type="password" id="password" class="input-field" placeholder="Password (Any for demo)">
+            <button id="loginBtn" class="btn">Log In / Register</button>
+        </div>
+
+        <div id="dashboard-section" class="hidden">
+            <div class="card" style="background: #f0fdf4; border-color: #bbf7d0;">
+                <div class="section-title" style="margin-top:0;">Welcome, <span id="display-user"></span>!</div>
+                <p style="margin-top: 0; color: #16a085;">You have read <strong id="my-read-count">0</strong> books.</p>
+                
+                <h4 style="margin: 15px 0 10px 0; color: #2c3e50;">Mark a book as read:</h4>
+                <select id="book-dropdown" class="book-select">
+                    <option value="">-- Choose a book from library --</option>
+                </select>
+                <button id="addReadBtn" class="btn" style="padding: 12px; font-size: 0.9rem;">Add to My List</button>
+
+                <ul id="my-reads-ul" class="my-reads-list"></ul>
+            </div>
+        </div>
+
+        <div class="section-title">Top Readers Leaderboard</div>
+        <p style="font-size: 0.85rem; color: #64748b; margin-top: -10px; margin-bottom: 15px;">Click on a user to view their reading list.</p>
+        <div class="card" id="leaderboard-container" style="padding: 5px;">
+        </div>
+    </div>
+
     <div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
         <div class="modal-card" onclick="event.stopPropagation()">
             <div class="modal-drag-bar"></div>
-            
             <div class="modal-header">
                 <div class="modal-title" id="m-title">Book Title</div>
                 <div class="modal-author" id="m-author">Author Name</div>
             </div>
-
             <div class="modal-actions">
-                <button class="modal-action-btn heart" id="modal-heart" onclick="toggleModalIcon('heart')">
-                    <svg><use href="#icon-heart"></use></svg> Favorite
-                </button>
-                <button class="modal-action-btn shelf" id="modal-shelf" onclick="toggleModalIcon('shelf')">
-                    <svg><use href="#icon-shelf"></use></svg> Shelve
-                </button>
+                <button class="modal-action-btn heart" id="modal-heart" onclick="toggleModalIcon('heart')"><svg><use href="#icon-heart"></use></svg> Favorite</button>
+                <button class="modal-action-btn shelf" id="modal-shelf" onclick="toggleModalIcon('shelf')"><svg><use href="#icon-shelf"></use></svg> Shelve</button>
             </div>
-            
             <div class="modal-meta-grid">
                 <div class="modal-meta-item"><strong>Genre</strong><span id="m-genre">Novel</span></div>
                 <div class="modal-meta-item"><strong>Price</strong><span id="m-price">₹0</span></div>
             </div>
-
             <div class="modal-blurb-title">Book Summary & Insights</div>
-            <div class="modal-blurb" id="m-blurb">
-                Fetching summary...
-            </div>
-
+            <div class="modal-blurb" id="m-blurb">Fetching summary...</div>
             <div class="related-books-container" id="related-container">
                 <div class="related-title">Related Books in <span id="m-related-genre"></span></div>
-                <div class="related-scroll" id="related-list">
-                    </div>
+                <div class="related-scroll" id="related-list"></div>
             </div>
-
             <button class="btn" onclick="toggleModalDisplay(false)" style="background:#f1f5f9; color:#334155; margin-top: 10px;">Close Sheet</button>
         </div>
+    </div>
+
+    <div class="modal-overlay" id="userModal" onclick="closeUserModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-drag-bar"></div>
+            <div class="modal-header" style="margin-bottom: 10px;">
+                <div class="modal-title" id="u-name">User Name</div>
+                <div class="modal-author" style="color: var(--primary); font-weight: bold;">Books Read: <span id="u-count">0</span></div>
+            </div>
+            <div class="modal-blurb-title">Reading List</div>
+            <ul class="user-books-list" id="u-books-list">
+            </ul>
+            <button class="btn" onclick="toggleUserModalDisplay(false)" style="background:#f1f5f9; color:#334155; margin-top: 20px;">Close Profile</button>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" id="nav-library">📚 Library</div>
+        <div class="nav-item" id="nav-reader">🏆 Reader Hub</div>
     </div>
 
     <script src="js/data.js"></script>
